@@ -29,6 +29,7 @@ import { PreorderTraversalVisualizer } from 'components/PreorderTraversal';
 import { PostorderTraversalVisualizer } from 'components/PostorderTraversal';
 import { BFSVisualizer } from 'components/BFS';
 import { DFSVisualizer } from 'components/DFS';
+import IntroScreen from 'components/IntroScreen';
 
 import { AuthProvider, useAuth } from './AuthContext';
 import './global.css';
@@ -84,6 +85,20 @@ function AppStack() {
 // Switch stack based on auth state
 function RootNavigator() {
   const { user, loading } = useAuth();
+  const [showIntro, setShowIntro] = React.useState(true);
+
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowIntro(false);
+    }, 3300); // intro duration
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // 🔥 Show intro first
+  if (showIntro) {
+    return <IntroScreen />;
+  }
 
   if (loading) return <Text>Loading...</Text>;
 
